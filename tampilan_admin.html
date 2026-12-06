@@ -242,7 +242,7 @@
 
     document.getElementById('logoutBtn').onclick = () => {
       Object.values(AUTH_KEYS).forEach(k => sessionStorage.removeItem(k));
-      window.location.href = 'loginpage.html';
+      window.location.href = 'index.html';
     };
     document.getElementById('welcomeText').textContent =
       'Halo, ' + (sessionStorage.getItem(AUTH_KEYS.user) || 'admin') + '! Ini ringkasan aktivitas klinik.';
