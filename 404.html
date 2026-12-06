@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mengalihkan...</title>
+  <script>
+    const lowerPath = window.location.pathname.toLowerCase();
+    if (window.location.pathname !== lowerPath) {
+      window.location.replace(lowerPath + window.location.search + window.location.hash);
+    }
+  </script>
+</head>
+<body>
+  <p>Halaman tidak ditemukan.</p>
+</body>
+</html>
