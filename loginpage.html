@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - klinikkita.id</title>
+    <style>
+        :root {
+            --mint-dark: #1d7867;
+            --mint-main: #2ca58d;
+            --mint-soft: #e6f6f2;
+            --pink-main: #e86f9c;
+            --pink-hover: #d45987;
+            --text: #25333d;
+            --muted: #687a86;
+            --border: #dce8e5;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text);
+            background: linear-gradient(135deg, #d8f3ec 0%, #fce7ef 100%);
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 26px rgba(29, 120, 103, 0.12);
+            overflow: hidden;
+        }
+
+        .login-header {
+            background: linear-gradient(135deg, var(--mint-dark), var(--mint-main));
+            color: #ffffff;
+            padding: 24px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--pink-main);
+        }
+
+        .brand-badge {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .login-header p {
+            font-size: 13px;
+            opacity: 0.92;
+        }
+
+        .login-body {
+            padding: 26px;
+        }
+
+        .role-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--mint-soft);
+            padding: 4px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+        }
+
+        .role-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .role-btn.active {
+            background: #ffffff;
+            color: var(--pink-main);
+            box-shadow: 0 2px 6px rgba(232, 111, 156, 0.16);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            color: var(--text);
+            background: #fcfefd;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .input-box input.has-toggle {
+            padding-right: 68px;
+        }
+
+        .input-box input:focus {
+            outline: none;
+            border-color: var(--mint-main);
+            box-shadow: 0 0 0 3px rgba(44, 165, 141, 0.16);
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--mint-dark);
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 6px;
+        }
+
+        .toggle-pass:hover {
+            color: var(--pink-main);
+        }
+
+        .error-text {
+            display: block;
+            min-height: 18px;
+            font-size: 12.5px;
+            color: var(--pink-hover);
+            margin-top: 4px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: var(--pink-main);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+            margin-top: 4px;
+        }
+
+        .btn-submit:hover {
+            background: var(--pink-hover);
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .login-footer a {
+            color: var(--mint-dark);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-footer a:hover {
+            color: var(--pink-main);
+            text-decoration: underline;
+        }
+
+        .page-note {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 12.5px;
+            color: var(--mint-dark);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="brand-badge">klinikkita.id</div>
+                <p>Layanan Kesehatan Online Terpadu</p>
+            </div>
+
+            <div class="login-body">
+                <div class="role-switch" role="tablist">
+                    <button type="button" class="role-btn active" data-role="user">Pengguna</button>
+                    <button type="button" class="role-btn" data-role="admin">Admin</button>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label id="identifierLabel" for="identifierInput">Email</label>
+                        <div class="input-box">
+                            <input type="text" id="identifierInput" placeholder="Masukkan email">
+                        </div>
+                        <span class="error-text" id="identifierError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="passwordInput">Password</label>
+                        <div class="input-box">
+                            <input type="password" id="passwordInput" class="has-toggle" placeholder="Masukkan password">
+                            <button type="button" class="toggle-pass" id="togglePassword">Lihat</button>
+                        </div>
+                        <span class="error-text" id="passwordError"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <span>Masuk sebagai Pengguna</span>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p>Lupa password? <a href="#">Reset di sini</a></p>
+                </div>
+            </div>
+        </div>
+
+        <p class="page-note">klinikkita.id • Sistem Layanan Kesehatan Online</p>
+    </div>
+
+    <script>
+        const AUTH_KEYS = {
+            loggedIn: 'klinikkita_logged_in',
+            role: 'klinikkita_role',
+            user: 'klinikkita_user'
+        };
+
+        function logoutUser(redirectTo = 'loginpage.html') {
+            sessionStorage.removeItem(AUTH_KEYS.loggedIn);
+            sessionStorage.removeItem(AUTH_KEYS.role);
+            sessionStorage.removeItem(AUTH_KEYS.user);
+            window.location.href = redirectTo;
+        }
+
+        window.klinikkitaLogout = logoutUser;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const roleButtons = document.querySelectorAll('.role-btn');
+            const loginForm = document.getElementById('loginForm');
+            const identifierLabel = document.getElementById('identifierLabel');
+            const identifierInput = document.getElementById('identifierInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const togglePassword = document.getElementById('togglePassword');
+            const submitBtnText = document.querySelector('#submitBtn span');
+            const identifierError = document.getElementById('identifierError');
+            const passwordError = document.getElementById('passwordError');
+
+            const credentials = {
+                user: {
+                    email: 'user@gmail.com',
+                    password: 'userlohya',
+                    redirect: 'userhomepage.html',
+                    label: 'Email',
+                    placeholder: 'Masukkan email',
+                    buttonText: 'Masuk sebagai Pengguna'
+                },
+                admin: {
+                    username: 'admin',
+                    password: 'adminlohya',
+                    redirect: 'Tampilan_Admin.html',
+                    label: 'Username Admin',
+                    placeholder: 'Masukkan username admin',
+                    buttonText: 'Masuk sebagai Admin'
+                }
+            };
+
+            let currentRole = 'user';
+
+            function applyRole(role) {
+                currentRole = role;
+                const config = credentials[role];
+
+                roleButtons.forEach(btn => {
+                    btn.classList.toggle('active', btn.getAttribute('data-role') === role);
+                });
+
+                identifierLabel.textContent = config.label;
+                identifierInput.placeholder = config.placeholder;
+                submitBtnText.textContent = config.buttonText;
+
+                identifierError.textContent = '';
+                passwordError.textContent = '';
+
+                passwordInput.type = 'password';
+                togglePassword.textContent = 'Lihat';
+
+                if (role === 'user') {
+                    identifierInput.value = credentials.user.email;
+                    passwordInput.value = credentials.user.password;
+                } else {
+                    identifierInput.value = credentials.admin.username;
+                    passwordInput.value = credentials.admin.password;
+                }
+            }
+
+            roleButtons.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    applyRole(this.getAttribute('data-role'));
+                });
+            });
+
+            togglePassword.addEventListener('click', function () {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                this.textContent = isHidden ? 'Sembunyi' : 'Lihat';
+            });
+
+            loginForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                identifierError.textContent = '';
+                passwordError.textContent = '';
+
+                const value = identifierInput.value.trim();
+                const pass = passwordInput.value;
+                const config = credentials[currentRole];
+                let isValid = true;
+
+                if (currentRole === 'user') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(value)) {
+                        identifierError.textContent = 'Format email tidak valid';
+                        isValid = false;
+                    } else if (value !== config.email) {
+                        identifierError.textContent = 'Email tidak terdaftar';
+                        isValid = false;
+                    }
+                } else {
+                    if (value !== config.username) {
+                        identifierError.textContent = 'Username admin tidak valid';
+                        isValid = false;
+                    }
+                }
+
+                if (pass !== config.password) {
+                    passwordError.textContent = 'Password tidak valid';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    sessionStorage.setItem(AUTH_KEYS.loggedIn, 'true');
+                    sessionStorage.setItem(AUTH_KEYS.role, currentRole);
+                    sessionStorage.setItem(AUTH_KEYS.user, value);
+                    alert(`Login sebagai ${currentRole === 'admin' ? 'Admin' : 'Pengguna'} berhasil!`);
+                    setTimeout(() => {
+                        window.location.href = config.redirect;
+                    }, 200);
+                }
+            });
+
+            applyRole('user');
+        });
+    </script>
+</body>
+</html>

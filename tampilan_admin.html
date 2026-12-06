@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — klinik kita</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- =====================================================
+       BAGIAN 1 : CSS / TAMPILAN
+       (warna & font disamakan dengan halaman user)
+       ===================================================== -->
+  <style>
+    /* 1A. Variabel warna (sama persis dengan user page) */
+    :root {
+      --mint-dark: #1d7867; --mint-main: #2ca58d; --mint-soft: #e6f6f2;
+      --pink-main: #e86f9c; --pink-hover: #d45987; --pink-soft: #fdebf2;
+      --bg: #f8fcfb; --text: #1e293b; --muted: #64748b;
+      --border: #d8ece7; --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .container { max-width: 1140px; margin: 28px auto; padding: 0 20px; }
+
+    /* 1B. Topbar & Navbar */
+    .topbar { background: var(--mint-dark); color: #fff; padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .topbar a { background: rgba(255,255,255,.14); color: #fff; padding: 5px 12px; border-radius: 6px; text-decoration: none; font-weight: 600; }
+    .navbar { background: #fff; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 3px solid var(--pink-main); position: sticky; top: 0; z-index: 60; }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--mint-dark); }
+    .brand-mark { width: 36px; height: 36px; border-radius: 9px; background: var(--pink-main); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; }
+    .brand h1 { font-family: Poppins, sans-serif; font-size: 18px; margin: 0; }
+    .nav-links { display: flex; gap: 8px; }
+    .nav-links button { background: none; border: none; cursor: pointer; padding: 8px 14px; font-weight: 600; font-size: 14px; border-radius: 8px; color: var(--text); font-family: inherit; }
+    .nav-links button:hover { background: var(--mint-soft); color: var(--mint-dark); }
+    .nav-links button.active { background: var(--pink-soft); color: var(--pink-hover); }
+        .menu-toggle { display: none; background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; font-weight: 600; cursor: pointer; }
+
+    /* 1C. Judul halaman, kartu, tombol */
+    .page { display: none; }
+    .page.show { display: block; }
+    .page-header { margin-bottom: 22px; }
+    .page-header h2 { font-family: Poppins, sans-serif; color: var(--mint-dark); margin: 0 0 6px; font-size: 26px; }
+    .page-header p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .card h3 { margin: 0 0 14px; font-family: Poppins, sans-serif; font-size: 18px; color: var(--mint-dark); }
+    .btn { padding: 9px 14px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; border: none; }
+    .btn-pink { background: var(--pink-main); color: #fff; } .btn-pink:hover { background: var(--pink-hover); }
+    .btn-mint { background: var(--mint-soft); color: var(--mint-dark); border: 1px solid var(--border); } .btn-mint:hover { background: var(--mint-main); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* 1D. Kartu statistik (Home) */
+    .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--mint-main); border-radius: 12px; padding: 18px; }
+    .stat:nth-child(even) { border-left-color: var(--pink-main); }
+    .stat small { color: var(--muted); font-size: 13px; }
+    .stat b { display: block; font-family: Poppins, sans-serif; font-size: 28px; color: var(--mint-dark); margin-top: 4px; }
+    .two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+    .bar-row { margin-bottom: 12px; font-size: 13.5px; }
+    .bar-track { background: var(--mint-soft); border-radius: 6px; height: 10px; margin-top: 4px; overflow: hidden; }
+    .bar-fill { background: var(--pink-main); height: 100%; border-radius: 6px; }
+
+    /* 1E. Tabel, filter, badge */
+    .filter-box { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .filter-box input, .filter-box select, .form-group input, .form-group select {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: #fcfefd; font-size: 14px; outline: none; font-family: inherit;
+    }
+    .filter-box input, .filter-box select { flex: 1; min-width: 160px; }
+    .filter-box input:focus, .form-group input:focus, .form-group select:focus { border-color: var(--mint-main); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; background: var(--mint-soft); color: var(--mint-dark); padding: 10px 12px; font-size: 13px; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .empty { text-align: center; color: var(--muted); padding: 24px; }
+    .badge { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .b-wait { background: var(--pink-soft); color: var(--pink-hover); }
+    .b-done, .b-aktif { background: var(--mint-soft); color: var(--mint-dark); }
+    .b-fix { background: #fef3c7; color: #92400e; }
+    .b-off { background: #fee2e2; color: #991b1b; }
+
+    /* 1F. Grid fasilitas */
+    .fas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .fas-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--mint-main); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .fas-card h4 { margin: 0; color: var(--mint-dark); font-family: Poppins, sans-serif; font-size: 16px; }
+    .fas-card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .fas-actions { display: flex; gap: 8px; margin-top: auto; }
+
+    /* 1G. Modal form fasilitas */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 100; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: #fff; border-radius: 12px; padding: 24px; width: 460px; max-width: 90%; border-top: 4px solid var(--pink-main); }
+    .modal-box h3 { margin: 0 0 8px; color: var(--mint-dark); font-family: Poppins, sans-serif; }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group select { width: 100%; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+    /* 1H. Footer & responsive */
+    .site-footer { background: var(--mint-dark); color: #fff; padding: 20px 0; border-top: 4px solid var(--pink-main); margin-top: 40px; font-size: 13px; text-align: center; }
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 64px; background: #fff; flex-direction: column; padding: 14px; border-bottom: 1px solid var(--border); }
+      .nav-links.show { display: flex; }
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+  
+    /* ===== LOGO KLINIK KITA (pojok kiri navbar) ===== */
+    .brand-logo { height: 44px; width: auto; display: block; }
+    .btn-logout { background: #fff; color: var(--pink-hover); border: 1px solid var(--pink-main); padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-logout:hover { background: var(--pink-main); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================
+       BAGIAN 2 : KERANGKA (Topbar + Navbar + 3 Menu Admin)
+       ===================================================== -->
+  <div class="topbar">
+    <span>Panel Admin klinik kita</span>
+    <a href="userhomepage.html">Lihat Halaman Pengguna ↗</a>
+  </div>
+
+  <nav class="navbar">
+    <div class="brand"><img src="logo-klinikkita.png" alt="klinik kita.id" class="brand-logo"><h1 style="font-size:14px;background:var(--pink-soft);color:var(--pink-hover);padding:4px 10px;border-radius:999px;">Admin</h1></div>
+    <button class="menu-toggle" id="menuToggle">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <button data-page="home" class="active">Admin Home</button>
+      <button data-page="laporan">Laporan Pasien</button>
+      <button data-page="fasilitas">Manajemen Fasilitas</button>
+    </div>
+    <button class="btn-logout" id="logoutBtn">Keluar</button>
+  </nav>
+
+  <main class="container">
+
+    <!-- =====================================================
+         BAGIAN 3 : HALAMAN 1 — ADMIN HOME
+         ===================================================== -->
+    <section id="page-home" class="page show">
+      <div class="page-header">
+        <h2>Beranda Admin</h2>
+        <p id="welcomeText">Ringkasan aktivitas klinik hari ini.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat"><small>Total Janji Temu</small><b id="stTotal">0</b></div>
+        <div class="stat"><small>Janji Hari Ini</small><b id="stToday">0</b></div>
+        <div class="stat"><small>Menunggu Konfirmasi</small><b id="stWait">0</b></div>
+        <div class="stat"><small>Fasilitas Aktif</small><b id="stFas">0</b></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <h3>Janji Temu Terbaru</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pasien</th><th>Dokter</th><th>Jadwal</th></tr></thead>
+              <tbody id="recentBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Janji per Dokter</h3>
+          <div id="doctorBars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BAGIAN 4 : HALAMAN 2 — ADMIN LAPORAN PASIEN
+         ===================================================== -->
+    <section id="page-laporan" class="page">
+      <div class="page-header">
+        <h2>Laporan Pasien</h2>
+        <p>Data otomatis masuk dari formulir "Buat Janji" di halaman pengguna.</p>
+      </div>
+      <div class="card">
+        <div class="filter-box">
+          <input id="repSearch" type="search" placeholder="Cari nama pasien / dokter...">
+          <input id="repDate" type="date">
+          <select id="repStatus">
+            <option value="">Semua Status</option>
+            <option>Menunggu</option>
+            <option>Selesai</option>
+          </select>
+          <button class="btn btn-mint" id="repExport">Unduh CSV</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>No</th><th>Pasien</th><th>Kontak</th><th>Dokter</th><th>Tanggal</th><th>Jam</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="repBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         BAGIAN 5 : HALAMAN 3 — ADMIN MANAGEMENT FASILITAS
+         ===================================================== -->
+    <section id="page-fasilitas" class="page">
+      <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h2>Manajemen Fasilitas</h2>
+          <p>Kelola poli, ruang, dan fasilitas penunjang klinik.</p>
+        </div>
+        <button class="btn btn-pink" id="addFasBtn">+ Tambah Fasilitas</button>
+      </div>
+      <div id="fasGrid" class="fas-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal tambah/edit fasilitas -->
+  <div id="fasModal" class="modal-overlay">
+    <div class="modal-box">
+      <h3 id="fasModalTitle">Tambah Fasilitas</h3>
+      <div class="form-group"><label>Nama Fasilitas</label><input id="fasName" type="text" placeholder="Contoh: Poli Mata"></div>
+      <div class="form-group"><label>Kategori</label>
+        <select id="fasType"><option>Poli</option><option>Ruang Rawat</option><option>Penunjang</option><option>Darurat</option></select>
+      </div>
+      <div class="form-group"><label>Keterangan</label><input id="fasDesc" type="text" placeholder="Deskripsi singkat"></div>
+      <div class="form-group"><label>Status</label>
+        <select id="fasStatus"><option>Aktif</option><option>Perbaikan</option><option>Nonaktif</option></select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-mint" id="fasCancel">Batal</button>
+        <button class="btn btn-pink" id="fasSave">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">© 2026 klinik kita — Panel Admin</footer>
+
+  <script>
+    /* =====================================================
+       BAGIAN 6 : KEAMANAN (Auth Guard) & LOGOUT
+       Memakai kunci sessionStorage yang sama dengan loginpage.html
+       ===================================================== */
+    const AUTH_KEYS = { loggedIn: 'klinikkita_logged_in', role: 'klinikkita_role', user: 'klinikkita_user' };
+
+    // Kalau bukan admin, tendang balik ke halaman login
+    if (sessionStorage.getItem(AUTH_KEYS.loggedIn) !== 'true' || sessionStorage.getItem(AUTH_KEYS.role) !== 'admin') {
+      window.location.href = 'loginpage.html';
+    }
+
+    document.getElementById('logoutBtn').onclick = () => {
+      Object.values(AUTH_KEYS).forEach(k => sessionStorage.removeItem(k));
+      window.location.href = 'loginpage.html';
+    };
+    document.getElementById('welcomeText').textContent =
+      'Halo, ' + (sessionStorage.getItem(AUTH_KEYS.user) || 'admin') + '! Ini ringkasan aktivitas klinik.';
+
+    /* =====================================================
+       BAGIAN 7 : PENYIMPANAN DATA (localStorage)
+       - BOOK_KEY  : sama dengan userbuatjanjicekjadwal.html (data janji dari user)
+       - FAS_KEY   : data fasilitas yang dikelola admin (dibaca user page)
+       ===================================================== */
+    const BOOK_KEY = 'klinik_kita_bookings';
+    const FAS_KEY  = 'klinik_kita_facilities';
+
+    const DEFAULT_FAS = [
+      { name: 'Poli Umum',        type: 'Poli',       desc: 'Pemeriksaan kesehatan dasar & konsultasi umum.', status: 'Aktif' },
+      { name: 'Poli Anak',        type: 'Poli',       desc: 'Layanan tumbuh kembang dan imunisasi anak.',     status: 'Aktif' },
+      { name: 'Poli Gigi',        type: 'Poli',       desc: 'Perawatan dan pemeriksaan gigi & mulut.',        status: 'Aktif' },
+      { name: 'Ruang Konseling',  type: 'Penunjang',  desc: 'Konsultasi psikologi yang terjaga privasinya.',  status: 'Aktif' },
+      { name: 'Unit Gawat Darurat', type: 'Darurat',  desc: 'Penanganan kondisi medis mendesak 24 jam.',      status: 'Aktif' }
+    ];
+
+    function readJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (e) { return fallback; } }
+    function saveJSON(key, val) { localStorage.setItem(key, JSON.stringify(val)); }
+    function getBookings() { return readJSON(BOOK_KEY, []); }
+    function getFacilities() {
+      const data = readJSON(FAS_KEY, null);
+      if (data) return data;
+      saveJSON(FAS_KEY, DEFAULT_FAS);          // isi awal jika belum ada
+      return DEFAULT_FAS.slice();
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    }
+    function todayStr() { return new Date().toISOString().split('T')[0]; }
+
+    /* =====================================================
+       BAGIAN 8 : NAVIGASI ANTAR 3 HALAMAN ADMIN
+       ===================================================== */
+    const navButtons = document.querySelectorAll('#navLinks button');
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('show', p.id === 'page-' + name));
+      navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === name));
+      document.getElementById('navLinks').classList.remove('show');
+      if (name === 'home') renderHome();
+      if (name === 'laporan') renderReport();
+      if (name === 'fasilitas') renderFacilities();
+    }
+    navButtons.forEach(b => b.onclick = () => showPage(b.dataset.page));
+    document.getElementById('menuToggle').onclick = () => document.getElementById('navLinks').classList.toggle('show');
+
+    /* =====================================================
+       BAGIAN 9 : LOGIKA HALAMAN 1 — ADMIN HOME
+       ===================================================== */
+    function renderHome() {
+      const bookings = getBookings();
+      document.getElementById('stTotal').textContent = bookings.length;
+      document.getElementById('stToday').textContent = bookings.filter(b => b.date === todayStr()).length;
+      document.getElementById('stWait').textContent = bookings.filter(b => (b.status || 'Menunggu') === 'Menunggu').length;
+      document.getElementById('stFas').textContent = getFacilities().filter(f => f.status === 'Aktif').length;
+
+      // Tabel 5 janji terbaru
+      const recent = bookings.slice(-5).reverse();
+      document.getElementById('recentBody').innerHTML = recent.length
+        ? recent.map(b => `<tr><td>${esc(b.name)}</td><td>${esc(b.docName)}</td><td>${esc(b.date)} • ${esc(b.time)}</td></tr>`).join('')
+        : '<tr><td colspan="3" class="empty">Belum ada janji temu dari pengguna.</td></tr>';
+
+      // Grafik batang jumlah janji per dokter
+      const count = {};
+      bookings.forEach(b => count[b.docName] = (count[b.docName] || 0) + 1);
+      const max = Math.max(1, ...Object.values(count));
+      const names = Object.keys(count);
+      document.getElementById('doctorBars').innerHTML = names.length
+        ? names.map(n => `<div class="bar-row"><div style="display:flex;justify-content:space-between"><span>${esc(n)}</span><b>${count[n]}</b></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${count[n] / max * 100}%"></div></div></div>`).join('')
+        : '<div class="empty">Belum ada data.</div>';
+    }
+
+    /* =====================================================
+       BAGIAN 10 : LOGIKA HALAMAN 2 — LAPORAN PASIEN
+       (filter, ubah status, hapus, ekspor CSV)
+       ===================================================== */
+    const repSearch = document.getElementById('repSearch');
+    const repDate = document.getElementById('repDate');
+    const repStatus = document.getElementById('repStatus');
+
+    function renderReport() {
+      const term = repSearch.value.trim().toLowerCase();
+      const rows = getBookings()
+        .map((b, i) => ({ ...b, idx: i, status: b.status || 'Menunggu' }))   // idx = posisi asli di localStorage
+        .filter(b => (!term || (b.name + ' ' + b.docName).toLowerCase().includes(term))
+                  && (!repDate.value || b.date === repDate.value)
+                  && (!repStatus.value || b.status === repStatus.value));
+
+      document.getElementById('repBody').innerHTML = rows.length
+        ? rows.map((b, n) => `<tr>
+            <td>${n + 1}</td><td>${esc(b.name)}</td><td>${esc(b.phone)}</td><td>${esc(b.docName)}</td>
+            <td>${esc(b.date)}</td><td>${esc(b.time)}</td>
+            <td><span class="badge ${b.status === 'Selesai' ? 'b-done' : 'b-wait'}">${b.status}</span></td>
+            <td>
+              <button class="btn btn-mint btn-sm" onclick="toggleStatus(${b.idx})">${b.status === 'Selesai' ? 'Batal Selesai' : 'Tandai Selesai'}</button>
+              <button class="btn btn-pink btn-sm" onclick="deleteBooking(${b.idx})">Hapus</button>
+            </td></tr>`).join('')
+        : '<tr><td colspan="8" class="empty">Tidak ada data laporan.</td></tr>';
+    }
+
+    function toggleStatus(idx) {
+      const list = getBookings();
+      list[idx].status = (list[idx].status || 'Menunggu') === 'Selesai' ? 'Menunggu' : 'Selesai';
+      saveJSON(BOOK_KEY, list);
+      renderReport();
+    }
+
+    // Menghapus janji = slot jam kembali kosong di halaman user
+    function deleteBooking(idx) {
+      if (!confirm('Hapus janji ini? Slot jam akan kembali tersedia untuk pengguna.')) return;
+      const list = getBookings();
+      list.splice(idx, 1);
+      saveJSON(BOOK_KEY, list);
+      renderReport();
+    }
+
+    document.getElementById('repExport').onclick = () => {
+      const list = getBookings();
+      if (!list.length) return alert('Belum ada data untuk diunduh.');
+      const head = ['Pasien', 'Telepon', 'Email', 'Dokter', 'Tanggal', 'Jam', 'Status'];
+      const csv = [head].concat(list.map(b => [b.name, b.phone, b.email || '', b.docName, b.date, b.time, b.status || 'Menunggu']))
+        .map(r => r.map(c => '"' + String(c).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'laporan-pasien.csv';
+      a.click();
+    };
+    [repSearch, repDate, repStatus].forEach(el => el.addEventListener('input', renderReport));
+
+    /* =====================================================
+       BAGIAN 11 : LOGIKA HALAMAN 3 — MANAJEMEN FASILITAS
+       (tambah, edit, hapus fasilitas)
+       ===================================================== */
+    const fasModal = document.getElementById('fasModal');
+    let editIndex = -1;   // -1 = mode tambah, selain itu = mode edit
+
+    function badgeClass(s) { return s === 'Aktif' ? 'b-aktif' : s === 'Perbaikan' ? 'b-fix' : 'b-off'; }
+
+    function renderFacilities() {
+      const list = getFacilities();
+      document.getElementById('fasGrid').innerHTML = list.length
+        ? list.map((f, i) => `<article class="fas-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <h4>${esc(f.name)}</h4><span class="badge ${badgeClass(f.status)}">${esc(f.status)}</span>
+            </div>
+            <small style="color:var(--pink-hover);font-weight:600">${esc(f.type)}</small>
+            <p>${esc(f.desc)}</p>
+            <div class="fas-actions">
+              <button class="btn btn-mint btn-sm" onclick="openFasModal(${i})">Edit</button>
+              <button class="btn btn-pink btn-sm" onclick="deleteFacility(${i})">Hapus</button>
+            </div></article>`).join('')
+        : '<div class="empty">Belum ada fasilitas.</div>';
+    }
+
+    function openFasModal(i = -1) {
+      editIndex = i;
+      const f = i >= 0 ? getFacilities()[i] : { name: '', type: 'Poli', desc: '', status: 'Aktif' };
+      document.getElementById('fasModalTitle').textContent = i >= 0 ? 'Edit Fasilitas' : 'Tambah Fasilitas';
+      document.getElementById('fasName').value = f.name;
+      document.getElementById('fasType').value = f.type;
+      document.getElementById('fasDesc').value = f.desc;
+      document.getElementById('fasStatus').value = f.status;
+      fasModal.classList.add('show');
+    }
+
+    document.getElementById('addFasBtn').onclick = () => openFasModal(-1);
+    document.getElementById('fasCancel').onclick = () => fasModal.classList.remove('show');
+
+    document.getElementById('fasSave').onclick = () => {
+      const item = {
+        name: document.getElementById('fasName').value.trim(),
+        type: document.getElementById('fasType').value,
+        desc: document.getElementById('fasDesc').value.trim(),
+        status: document.getElementById('fasStatus').value
+      };
+      if (!item.name) return alert('Nama fasilitas wajib diisi!');
+      const list = getFacilities();
+      if (editIndex >= 0) list[editIndex] = item; else list.push(item);
+      saveJSON(FAS_KEY, list);
+      fasModal.classList.remove('show');
+      renderFacilities();
+    };
+
+    function deleteFacility(i) {
+      if (!confirm('Hapus fasilitas ini?')) return;
+      const list = getFacilities();
+      list.splice(i, 1);
+      saveJSON(FAS_KEY, list);
+      renderFacilities();
+    }
+
+    /* =====================================================
+       BAGIAN 12 : START — tampilkan halaman Home saat dibuka
+       ===================================================== */
+    renderHome();
+  </script>
+</body>
+</html>

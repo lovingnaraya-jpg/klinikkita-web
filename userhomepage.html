@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>klinik kita — Platform Layanan Kesehatan Terpadu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mint-dark: #1d7867;
+      --mint-main: #2ca58d;
+      --mint-soft: #e6f6f2;
+      --pink-main: #e86f9c;
+      --pink-hover: #d45987;
+      --pink-soft: #fdebf2;
+      --bg: #f8fcfb;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d8ece7;
+      --card: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .topbar {
+      background: var(--mint-dark);
+      color: #fff;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 13px;
+    }
+
+    .topbar .right { display: flex; align-items: center; gap: 14px; }
+
+    .emergency-tag {
+      background: rgba(255,255,255,0.14);
+      padding: 5px 12px;
+      border-radius: 6px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .navbar {
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      border-bottom: 3px solid var(--pink-main);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--mint-dark);
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--pink-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .brand h1 {
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .nav-links { display: flex; gap: 12px; align-items: center; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      padding: 8px 12px;
+      font-weight: 600;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .search-area { display: flex; align-items: center; gap: 6px; }
+
+    .search-area input[type="search"] {
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      width: 210px;
+      outline: none;
+      font-size: 13px;
+      background: #fcfefd;
+    }
+
+    .search-area input[type="search"]:focus { border-color: var(--mint-main); }
+
+    .login-btn {
+      background: var(--pink-main);
+      border: none;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .login-btn:hover { background: var(--pink-hover); }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      padding: 6px 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #e6f6f2 0%, #fdebf2 100%);
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: #fff;
+      color: var(--pink-hover);
+      border: 1px solid #f7c6d8;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-content h2 {
+      margin: 0 0 12px;
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 32px;
+      line-height: 1.2;
+      color: var(--mint-dark);
+    }
+
+    .hero-content p {
+      margin: 0 0 20px;
+      color: #3f5561;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-pink {
+      background: var(--pink-main);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-pink:hover { background: var(--pink-hover); }
+
+    .btn-mint-outline {
+      background: #fff;
+      color: var(--mint-dark);
+      border: 1px solid var(--mint-main);
+      padding: 11px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .btn-mint-outline:hover { background: var(--mint-soft); }
+
+    .hero-image-card {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #fff;
+      box-shadow: 0 8px 22px rgba(29,120,103,0.1);
+    }
+
+    .hero-image-card img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+    }
+
+    .hero-caption {
+      background: var(--mint-dark);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .services-section { padding: 52px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-family: Poppins, Inter, sans-serif;
+      font-size: 26px;
+      color: var(--mint-dark);
+    }
+
+    .section-head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 560px; }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .service-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--mint-main);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .service-item:nth-child(even) { border-left-color: var(--pink-main); }
+
+    .service-info { display: flex; align-items: flex-start; gap: 14px; }
+
+    .service-num {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .service-item:nth-child(even) .service-num {
+      background: var(--pink-soft);
+      color: var(--pink-hover);
+    }
+
+    .service-info h4 { margin: 0 0 6px; font-size: 16px; color: var(--text); }
+    .service-info p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+    .service-link {
+      background: var(--mint-soft);
+      color: var(--mint-dark);
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .service-link:hover {
+      background: var(--pink-main);
+      color: #fff;
+    }
+
+    .news-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0;
+    }
+
+    .news-carousel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      min-height: 300px;
+    }
+
+    .carousel-left { width: 48%; position: relative; overflow: hidden; }
+    .carousel-right {
+      width: 52%;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+    }
+
+    .slide-track { display: flex; height: 100%; }
+    .slide { min-width: 100%; height: 100%; }
+    .slide-image { width: 100%; height: 100%; }
+    .slide-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+    .image-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--mint-dark);
+      z-index: 6;
+    }
+
+    .image-arrow.left { left: 12px; }
+    .image-arrow.right { right: 12px; }
+
+    .meta { color: var(--pink-hover); font-size: 13px; font-weight: 600; }
+    .news-title { font-family: Poppins, Inter, sans-serif; font-size: 22px; margin: 0; color: var(--text); }
+    .excerpt { color: var(--muted); margin: 0 0 6px; font-size: 14px; line-height: 1.6; }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 16px;
+      right: 24px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: #cbd5e1;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .dot.active { background: var(--pink-main); }
+
+    .help-banner { padding: 44px 0; }
+
+    .help-box {
+      background: linear-gradient(90deg, var(--mint-dark) 0%, var(--mint-main) 100%);
+      color: #fff;
+      padding: 32px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-bottom: 4px solid var(--pink-main);
+    }
+
+    .help-box h3 { margin: 0 0 6px; font-family: Poppins, Inter, sans-serif; font-size: 22px; }
+    .help-box p { margin: 0; font-size: 14px; opacity: 0.94; }
+    .help-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .btn-white-outline {
+      border: 1px solid rgba(255,255,255,0.6);
+      background: transparent;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-white-outline:hover { background: rgba(255,255,255,0.14); }
+
+    .site-footer {
+      background: var(--mint-dark);
+      color: #fff;
+      padding: 38px 0 22px;
+      border-top: 4px solid var(--pink-main);
+    }
+
+    .footer-top { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .footer-left { max-width: 400px; }
+    .footer-left h3 { margin: 0 0 6px; font-size: 19px; }
+    .footer-left p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; opacity: 0.92; }
+
+    .footer-contact { list-style: none; padding: 0; margin: 0; font-size: 13.5px; }
+    .footer-contact li { margin: 5px 0; }
+
+    .footer-newsletter { max-width: 340px; width: 100%; }
+    .footer-newsletter h4 { margin: 0 0 6px; font-size: 16px; }
+    .footer-newsletter p { margin: 0 0 12px; font-size: 13px; opacity: 0.9; }
+
+    .newsletter-form { display: flex; gap: 8px; }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 13.5px;
+    }
+
+    .newsletter-btn {
+      background: var(--pink-main);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .newsletter-btn:hover { background: var(--pink-hover); }
+
+    .footer-bottom {
+      margin-top: 26px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .footer-bottom a { color: #fff; text-decoration: none; margin-left: 14px; }
+    .footer-bottom a:hover { text-decoration: underline; }
+
+    #newsletter-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+    }
+
+    #newsletter-modal.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      padding: 24px;
+      width: 340px;
+      max-width: 90%;
+      border-radius: 12px;
+      text-align: center;
+      border-top: 4px solid var(--pink-main);
+    }
+
+    .modal-box h3 { margin: 0 0 8px; color: var(--mint-dark); }
+    .modal-box p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 900px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        top: 64px;
+        right: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.show { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .services-list { grid-template-columns: 1fr; }
+      .news-carousel { flex-direction: column; }
+      .carousel-left, .carousel-right { width: 100%; }
+      .carousel-left { height: 220px; }
+    }
+
+    @media (max-width: 600px) {
+      .search-area { display: none; }
+      .service-item { flex-direction: column; align-items: flex-start; }
+      .service-link { width: 100%; text-align: center; }
+    }
+  
+    /* ===== LOGO KLINIK KITA (pojok kiri navbar) ===== */
+    .brand-logo { height: 44px; width: auto; display: block; }
+    .btn-logout { background: #fff; color: var(--pink-hover); border: 1px solid var(--pink-main); padding: 8px 16px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-logout:hover { background: var(--pink-main); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span>Portal Informasi & Pendaftaran Layanan Kesehatan</span>
+    <div class="right">
+      <a href="tel:119" class="emergency-tag">Darurat Medis: 119</a>
+    </div>
+  </div>
+
+  <nav class="navbar" aria-label="Navigasi Utama">
+    <a href="userhomepage.html" class="brand">
+      <img src="logo-klinikkita.png" alt="klinik kita.id" class="brand-logo">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">Menu</button>
+
+    <div class="nav-links" id="navLinks">
+      <a href="userhomepage.html">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#informasi">Informasi Kesehatan</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+
+    <div class="nav-actions">
+      <div class="search-area" role="search">
+        <input type="search" placeholder="Cari poli atau dokter..." aria-label="Cari layanan">
+      </div>
+      <a href="loginpage.html" class="login-btn">Masuk</a>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="badge-pill">Layanan Kesehatan Digital Terpadu</span>
+        <h2>Akses Jadwal & Pendaftaran Klinik Lebih Praktis</h2>
+        <p>
+          <strong>klinik kita</strong> menghubungkan pasien dan penyedia layanan kesehatan dalam satu ruang digital. Cek ketersediaan jadwal dokter, atur kunjungan tanpa antre panjang, dan baca informasi kesehatan terpercaya.
+        </p>
+        <div class="hero-buttons">
+          <a href="userbuatjanjicekjadwal.html" class="btn-pink">Cek Jadwal Dokter</a>
+          <a href="#layanan" class="btn-mint-outline">Lihat Semua Layanan</a>
+        </div>
+      </div>
+
+      <div class="hero-image-card">
+        <img src="https://kontraktorhvac.com/wp-content/uploads/2020/02/ruang-operasi.jpg" alt="Fasilitas klinik modern">
+        <div class="hero-caption">
+          <span>Pendaftaran Online 24 Jam</span>
+          <span>Data Terintegrasi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section" id="layanan">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Fitur & Layanan Utama</h2>
+          <p>Pilih layanan digital yang Anda butuhkan untuk mempermudah akses pemeriksaan kesehatan.</p>
+        </div>
+      </div>
+
+      <div class="services-list">
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">01</span>
+            <div>
+              <h4>Jadwal Praktik Dokter</h4>
+              <p>Periksa hari, jam layanan, dan ketersediaan dokter umum maupun spesialis sebelum berkunjung.</p>
+            </div>
+          </div>
+          <a class="service-link" href="userbuatjanjicekjadwal.html">Buka Jadwal</a>
+        </article>
+
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">02</span>
+            <div>
+              <h4>Reservasi Kunjungan Pasien</h4>
+              <p>Pesan nomor antrean konsultasi secara daring agar waktu tunggu di klinik lebih singkat.</p>
+            </div>
+          </div>
+          <a class="service-link" href="userbuatjanjicekjadwal.html">Daftar Sekarang</a>
+        </article>
+
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">03</span>
+            <div>
+              <h4>Ruang Konseling Psikologi</h4>
+              <p>Sesi konsultasi kesehatan mental yang nyaman dan terjaga privasinya bersama tenaga ahli.</p>
+            </div>
+          </div>
+          <a class="service-link" href="#informasi">Pelajari</a>
+        </article>
+
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">04</span>
+            <div>
+              <h4>Panggilan Gawat Darurat</h4>
+              <p>Akses cepat sambungan telepon 119 untuk penanganan kondisi medis mendesak setiap saat.</p>
+            </div>
+          </div>
+          <a class="service-link" href="tel:119">Hubungi 119</a>
+        </article>
+
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">05</span>
+            <div>
+              <h4>Edukasi & Cek Kesehatan Berkala</h4>
+              <p>Informasi jadwal imunisasi, pemeriksaan rutin, serta artikel panduan gaya hidup sehat.</p>
+            </div>
+          </div>
+          <a class="service-link" href="#informasi">Baca Info</a>
+        </article>
+
+        <article class="service-item">
+          <div class="service-info">
+            <span class="service-num">06</span>
+            <div>
+              <h4>Informasi Fasilitas & Poli</h4>
+              <p>Ketahui daftar unit layanan, ruang pemeriksaan, dan fasilitas penunjang yang tersedia di klinik.</p>
+            </div>
+          </div>
+          <a class="service-link" href="#kontak">Lihat Detail</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section" id="informasi" aria-label="Informasi Kesehatan">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Informasi & Edukasi Kesehatan</h2>
+          <p>Artikel terbaru seputar layanan klinik, pencegahan penyakit, dan tips menjaga kebugaran.</p>
+        </div>
+      </div>
+
+      <div class="news-carousel" aria-roledescription="carousel">
+        <div class="carousel-left">
+          <button class="image-arrow left" id="prevBtn" aria-label="Sebelumnya"><</button>
+
+          <div class="slide-track" id="slideTrack">
+            <div class="slide">
+              <div class="slide-image">
+                <img src="Nurses that volunteer.jpeg" alt="Pelayanan kesehatan masyarakat">
+              </div>
+            </div>
+            <div class="slide">
+              <div class="slide-image">
+                <img src="digitalisasi.jpeg" alt="Konsultasi kesehatan digital">
+              </div>
+            </div>
+            <div class="slide">
+              <div class="slide-image">
+                <img src="afrika.jpeg" alt="Edukasi tenaga medis">
+              </div>
+            </div>
+          </div>
+
+          <button class="image-arrow right" id="nextBtn" aria-label="Berikutnya">></button>
+        </div>
+
+        <div class="carousel-right">
+          <div class="meta" id="dateText">10 September 2024</div>
+          <h3 class="news-title" id="newsTitle">Pemerataan Akses Layanan Kesehatan Masyarakat</h3>
+          <p class="excerpt" id="newsExcerpt">
+            Peningkatan mutu fasilitas pemeriksaan dasar untuk mempermudah masyarakat mendapatkan pelayanan medis yang cepat dan terstruktur.
+          </p>
+          <a href="#" class="btn-pink" style="width:max-content;">Baca Artikel</a>
+
+          <div class="carousel-dots" id="dots">
+            <span class="dot active" data-index="0" aria-label="Slide 1"></span>
+            <span class="dot" data-index="1" aria-label="Slide 2"></span>
+            <span class="dot" data-index="2" aria-label="Slide 3"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="help-banner" id="kontak">
+    <div class="container">
+      <div class="help-box">
+        <div>
+          <h3>Membutuhkan Bantuan Informasi Layanan?</h3>
+          <p>Hubungi petugas informasi klinik kita atau gunakan saluran darurat 119 untuk kebutuhan mendesak.</p>
+        </div>
+        <div class="help-actions">
+          <a class="btn-pink" href="tel:119">Telepon 119</a>
+          <button class="btn-white-outline" id="liveChatBtn">Tanya Petugas</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-left">
+          <h3>klinik kita</h3>
+          <p>Platform layanan kesehatan berbasis web yang mempermudah informasi jadwal dokter, reservasi kunjungan, dan edukasi kesehatan.</p>
+          <ul class="footer-contact">
+            <li>Darurat: 119</li>
+            <li>Email: info@klinikkita.id</li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter">
+          <h4>Info Kesehatan Berkala</h4>
+          <p>Dapatkan pemberitahuan jadwal layanan dan tips kesehatan langsung ke email Anda.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Masukkan email Anda" class="newsletter-input" id="newsletter-email">
+            <button class="newsletter-btn" id="newsletter-btn">Daftar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 klinik kita — Sistem Informasi Layanan Kesehatan.</span>
+        <div>
+          <a href="#">Kebijakan Privasi</a>
+          <a href="#">Syarat & Ketentuan</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="newsletter-modal">
+    <div class="modal-box">
+      <h3>Pendaftaran Berhasil</h3>
+      <p>Terima kasih telah berlangganan info kesehatan dari klinik kita.</p>
+      <button class="btn-pink" id="close-newsletter-modal">Tutup</button>
+    </div>
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle && menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('show');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 900 && !navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+        navLinks.classList.remove('show');
+      }
+    });
+
+    const slidesData = [
+      {
+        date: '10 September 2024',
+        title: 'Pemerataan Akses Layanan Kesehatan Masyarakat',
+        excerpt: 'Peningkatan mutu fasilitas pemeriksaan dasar untuk mempermudah masyarakat mendapatkan pelayanan medis yang cepat dan terstruktur.'
+      },
+      {
+        date: '28 Agustus 2024',
+        title: 'Kemudahan Konsultasi & Pendaftaran Online',
+        excerpt: 'Digitalisasi jadwal praktik dokter membantu pasien merencanakan waktu kunjungan tanpa harus menunggu antrean panjang di loket.'
+      },
+      {
+        date: '12 Juli 2024',
+        title: 'Pentingnya Pemeriksaan Kesehatan Rutin',
+        excerpt: 'Deteksi dini kondisi kesehatan membantu penanganan medis lebih tepat dan menjaga kualitas hidup tetap optimal.'
+      }
+    ];
+
+    const slideTrack = document.getElementById('slideTrack');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const dateText = document.getElementById('dateText');
+    const newsTitle = document.getElementById('newsTitle');
+    const newsExcerpt = document.getElementById('newsExcerpt');
+
+    let index = 0;
+    const total = slidesData.length;
+
+    function goTo(idx) {
+      if (idx < 0) idx = total - 1;
+      if (idx >= total) idx = 0;
+      index = idx;
+      slideTrack.style.transform = 'translateX(' + (-idx * 100) + '%)';
+      const data = slidesData[idx];
+      dateText.textContent = data.date;
+      newsTitle.textContent = data.title;
+      newsExcerpt.textContent = data.excerpt;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[idx].classList.add('active');
+    }
+
+    prevBtn.addEventListener('click', () => { goTo(index - 1); resetAuto(); });
+    nextBtn.addEventListener('click', () => { goTo(index + 1); resetAuto(); });
+    dots.forEach(d => d.addEventListener('click', (e) => { goTo(Number(e.currentTarget.dataset.index)); resetAuto(); }));
+
+    let autoplay = setInterval(() => goTo(index + 1), 5000);
+    function resetAuto() { clearInterval(autoplay); autoplay = setInterval(() => goTo(index + 1), 5000); }
+
+    goTo(0);
+
+    document.getElementById('liveChatBtn')?.addEventListener('click', function () {
+      alert('Layanan pesan petugas sedang disiapkan. Silakan hubungi 119 untuk bantuan segera.');
+    });
+
+    document.getElementById('newsletter-btn').addEventListener('click', function () {
+      const email = document.getElementById('newsletter-email').value;
+      if (email && email.includes('@')) {
+        document.getElementById('newsletter-modal').classList.add('show');
+      } else {
+        alert('Masukkan email yang valid!');
+      }
+    });
+
+    document.getElementById('close-newsletter-modal').addEventListener('click', function () {
+      document.getElementById('newsletter-modal').classList.remove('show');
+    });
+
+    document.getElementById('newsletter-modal').addEventListener('click', function (e) {
+      if (e.target === this) this.classList.remove('show');
+    });
+  
+    // ===== STATUS LOGIN: kalau sudah login, tombol "Masuk" diganti tombol "Keluar" =====
+    (function () {
+      const loginBtn = document.querySelector('.login-btn');
+      if (!loginBtn) return;
+      let sudahLogin = false;
+      try { sudahLogin = sessionStorage.getItem('klinikkita_logged_in') === 'true'; } catch (e) {}
+      if (!sudahLogin) return;
+      const keluar = document.createElement('button');
+      keluar.className = 'btn-logout';
+      keluar.textContent = 'Keluar';
+      keluar.onclick = function () {
+        ['klinikkita_logged_in', 'klinikkita_role', 'klinikkita_user'].forEach(k => sessionStorage.removeItem(k));
+        window.location.href = 'loginpage.html';
+      };
+      loginBtn.replaceWith(keluar);
+    })();
+  </script>
+</body>
+</html>
