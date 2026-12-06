@@ -237,7 +237,7 @@
 
     // Kalau bukan admin, tendang balik ke halaman login
     if (sessionStorage.getItem(AUTH_KEYS.loggedIn) !== 'true' || sessionStorage.getItem(AUTH_KEYS.role) !== 'admin') {
-      window.location.href = 'loginpage.html';
+      window.location.href = 'index.html';
     }
 
     document.getElementById('logoutBtn').onclick = () => {
